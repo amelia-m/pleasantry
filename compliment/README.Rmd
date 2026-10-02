@@ -69,14 +69,20 @@ compliment(mood = "dramatic")
 
 ### Profanity and Shakespearean styling
 
-`profanity` (`"none"`, `"mild"`, or `"strong"`) adds intensifiers and
-trailing clauses, and `shakespearean = TRUE` switches to
-pseudo-Shakespearean language. Both compose with `mood` and
-`weirdness`:
+`profanity` controls the spice level: `"none"` (default), `"tame"`
+(funny clean words like "fudging" and "oh, fudge-muffins"), `"mild"`
+(e.g. "damn"), `"strong"` (explicit), or `"weird"` (an extra-weird clean
+set like "blorping" and "you magnificent space walrus").
+`shakespearean = TRUE` switches to pseudo-Shakespearean language. Both
+compose with `mood` and `weirdness`:
+
+**Note:** the `"strong"` tier ships explicit language in the package
+source.
 
 ```{r}
 set.seed(404)
-compliment(mood = "grumpy", profanity = "mild")
+compliment(mood = "grumpy", profanity = "tame")
+compliment(mood = "grumpy", profanity = "weird")
 compliment(mood = "dramatic", shakespearean = TRUE)
 compliment(mood = "grumpy", shakespearean = TRUE, weirdness = 1)
 ```
