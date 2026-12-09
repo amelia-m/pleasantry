@@ -15,4 +15,3 @@
 * Fixed subject-verb disagreement caused by plural subjects (e.g. "Thy vapours is...") by singularizing all subject-bank entries.
 * The documentation now notes that the `"strong"` profanity tier ships explicit language in the package source.
 * New `compliment_of_the_day()` returns a single compliment that is deterministic for a given date, without disturbing the global RNG state.
-* Initial CRAN submission.

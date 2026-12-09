@@ -15,3 +15,5 @@
 ^docs$
 ^pkgdown$
 ^talk$
+^\.claude$
+^\.playwright-mcp$
