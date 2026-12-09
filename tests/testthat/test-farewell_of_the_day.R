@@ -20,6 +20,17 @@ test_that("farewell_of_the_day() does not disturb the global RNG state", {
   expect_identical(before, after)
 })
 
+test_that("farewell_of_the_day() leaves no .Random.seed when there was none", {
+  withr::local_preserve_seed()
+  if (exists(".Random.seed", envir = globalenv(), inherits = FALSE)) {
+    rm(".Random.seed", envir = globalenv())
+  }
+
+  farewell_of_the_day("2026-06-01")
+
+  expect_false(exists(".Random.seed", envir = globalenv(), inherits = FALSE))
+})
+
 test_that("farewell_of_the_day() errors for an invalid date", {
   expect_snapshot(farewell_of_the_day("not a date"), error = TRUE)
   expect_snapshot(
