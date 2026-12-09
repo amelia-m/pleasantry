@@ -61,7 +61,7 @@ test_that("other invalid n and weirdness keep the package's error", {
   }
 })
 
-test_that("weirdness = 0 always draws every component from the classic pool", {
+test_that("weirdness = 0 always draws every component from the mood's bank", {
   result <- compliment(20, weirdness = 0)
   expect_false(any(grepl(
     "raccoon|eldritch|cosmic|meticulous|underrated",
