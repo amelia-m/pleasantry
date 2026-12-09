@@ -4,6 +4,7 @@ For Amelia to decide.
 The 57 findings behind most of these are in `_scratch/combo-review.md` (gitignored, 2026-10-31), with real generated sentences and per-1,000 rates.
 Its replacement words are suggestions, not checked against the banks.
 
+- 8 provisional decisions of 2026-12-09 wait in `TODO.local.md` (on branch `sweep-2026-12-09`; copy in `_scratch/sweep-2026-12-09/`)
 - Replace "barely legal" in the modern bizarre adjectives?
   It carries a sexual connotation at the clean default and also gives "barely legal and illegal in three states".
   Suggestions: "legally distinct", "legally ambiguous", "technically permitted".
