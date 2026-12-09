@@ -17,3 +17,4 @@
 ^talk$
 ^\.claude$
 ^\.playwright-mcp$
+^\.git$
