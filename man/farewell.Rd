@@ -23,7 +23,9 @@ warmth), or \code{"dramatic"} (theatrical, life-or-death stakes).}
 \code{"mild"} (e.g. "darn it", "as heck"), \code{"strong"} (four-letter words; note
 this tier ships explicit language in the package source), or
 \code{"weird"} (an extra-weird clean set, e.g. "blorping", "you
-magnificent space walrus"). Profanity is added as a trailing clause.}
+magnificent space walrus"). Profanity is added as a trailing clause,
+and left out when every option would repeat a word already in the
+sentence.}
 
 \item{shakespearean}{If \code{TRUE}, use pseudo-Shakespearean language and
 structure. Each mood has its own Shakespearean farewells.}

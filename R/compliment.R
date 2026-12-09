@@ -28,7 +28,8 @@
 #'   this tier ships explicit language in the package source), or
 #'   `"weird"` (an extra-weird clean set, e.g. "blorping", "you
 #'   magnificent space walrus"). Profanity is added as an intensifier
-#'   before the adjective or a trailing clause.
+#'   before the adjective or a trailing clause, and left out when every
+#'   option would repeat a word already in the sentence.
 #' @param shakespearean If `TRUE`, use pseudo-Shakespearean language and
 #'   structure. Each mood has its own Shakespearean bank.
 #'

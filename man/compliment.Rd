@@ -39,7 +39,8 @@ warmth), or \code{"dramatic"} (epic, life-or-death stakes).}
 this tier ships explicit language in the package source), or
 \code{"weird"} (an extra-weird clean set, e.g. "blorping", "you
 magnificent space walrus"). Profanity is added as an intensifier
-before the adjective or a trailing clause.}
+before the adjective or a trailing clause, and left out when every
+option would repeat a word already in the sentence.}
 
 \item{shakespearean}{If \code{TRUE}, use pseudo-Shakespearean language and
 structure. Each mood has its own Shakespearean bank.}
