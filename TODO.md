@@ -50,7 +50,8 @@ Its replacement words are suggestions, not checked against the banks.
 - The `profanity` docs say profanity is added as an intensifier or a trailing clause, but `apply_profanity()` now returns the sentence unchanged when every candidate repeats a word.
   Not shown to happen with a real bank sentence.
   Mention it in the docs? (Third review, 2026-11-04.)
-- `indefinite_article()` gives "an" for "oneself" and "ewe", both wrong; neither is in the banks.
+- [x] Provisionally settled (sweep 2026-12-09, P8): extend the y/w list when such a word is added; the comment above the list in R/banks.R is the reminder.
+  Was: `indefinite_article()` gives "an" for "oneself" and "ewe", both wrong; neither is in the banks.
   Extend the y/w list if such words are added? (Third review, 2026-11-04.)
 - Meetup deck (`talk/`, branch `talk/meetup-deck`): confirm the four items under "Needs Amelia" in `talk/claims.md` (the disclosure line's "for a fresh reviewer agent and Amelia to check", "what to build" on slide 7, the reuse slide's wording in your own voice, and the workshop date, which an agent wrote into the README and the transcript timestamps support). (2026-11-10)
   The fresh-reviewer check named in the disclosure line was done on 2026-11-10 (`80bc9cc`); all four points still need you.
