@@ -4,7 +4,7 @@ Built 2026-11-10 by Claude Code (Claude Opus 5.5) under task contract v2.1.
 "Builder" in the last column means the builder re-read the source on 2026-11-10; "main session" means the main session's spot check of 2026-11-10; "notes only" means the claim was taken from a research notes file and not re-checked, with the check that would settle it.
 Transcript sources: the Positron Assistant export is `convos/conversation-export.json` and `.md` on the `dev-transcripts` branch (commit `978d8ca`); "md line N" is a line of the Markdown export.
 The Claude Code transcripts are this project's two session files (one conversation, 2026-10-24 to 2026-11-10, UTC timestamps).
-Commit IDs were updated on 2026-12-09 to the history rewritten on 2026-12-08 (`95e172f`); the checks above were made against the old IDs of the same commits.
+Commit IDs were updated on 2026-12-09 to the history rewritten on 2026-12-08 (`95e172f`); the checks in this file were made against the old IDs of the same commits.
 Live R output on slides is generated at render time by the installed package and is not listed as a claim.
 
 | Slide | Claim | Source | Checked by |
