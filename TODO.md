@@ -25,7 +25,7 @@ Its replacement words are suggestions, not checked against the banks.
   Should an intensifier go before the last word of a multi-word adjective rather than the first ("your damn borderline impressive excuse")?
   Give Shakespearean its own intensifiers and suffixes, so "thy" and "you" stop colliding?
 - Combo review findings marked keep or low priority still need your yes: glory, energy, raccoons in Shakespearean, ether-signal, thunderous, sunny + "ray of sunshine", unconquerable, radiant, -ly adjectives after "officially".
-- Templates use a double hyphen (`--`) in places.
+- Templates, farewell lines and the README use a double hyphen (`--`) in places.
   Noticed, not reviewed.
   Keep it?
 - The expanded word lists were chosen by an agent and no person has read them.
@@ -53,13 +53,14 @@ Its replacement words are suggestions, not checked against the banks.
 - `indefinite_article()` gives "an" for "oneself" and "ewe", both wrong; neither is in the banks.
   Extend the y/w list if such words are added? (Third review, 2026-11-04.)
 - Meetup deck (`talk/`, branch `talk/meetup-deck`): confirm the four items under "Needs Amelia" in `talk/claims.md` (the disclosure line's "for a fresh reviewer agent and Amelia to check", "what to build" on slide 7, the reuse slide's wording in your own voice, and the workshop date, which an agent wrote into the README and the transcript timestamps support). (2026-11-10)
+  The fresh-reviewer check named in the disclosure line was done on 2026-11-10 (`80bc9cc`); all four points still need you.
 - Meetup deck: commit `7ffa6fa` on `talk/meetup-deck` still carries a one-line "not told" note about a folder delete during the workshop; it was removed from `claims.md` in the next commit.
   The branch has since been pushed with it, so the "squash first?" question is moot unless you want another history rewrite.
   Drop this item? (2026-11-10; updated 2026-12-09)
 - Meetup deck: did you approve the pushes made by the October cloud sessions and the 2 November one (`claude/toy-project`)?
   No transcript of them is on this machine, so the deck says only "every push from her machine". (2026-11-10)
 - The 8-digit number in the Positron Assistant exports (Amelia's university ID) is gone from every branch on GitHub: on 2026-12-08, with her approval, `main`, `talk/meetup-deck` and `dev-transcripts` were rewritten to replace it with `XXXXXXXX` (same length, so JSON and line numbers are unchanged) and force-pushed, with `main`'s ruleset switched off for the push and back on after.
-  Every commit ID changed; the IDs cited in `talk/` and here were updated on 2026-12-09.
+  Every commit ID changed; the IDs cited in `talk/` and here were updated on 2026-12-09 (`95e172f`, not yet pushed).
   The local `main` and `talk/meetup-deck` were moved onto the new history on 2026-12-09.
   The exports still hold local paths, Amelia's email addresses and masked `gh auth status` output, which she accepted (2026-12-01: "not urgent").
   Still open, for Amelia:
@@ -72,10 +73,78 @@ Its replacement words are suggestions, not checked against the banks.
     Delete them, now or after the Support purge?
   - The local reflogs still reach the old commits until they expire, or until `git reflog expire --expire=now --all` and `git gc --prune=now` are run.
     Run those once the scratch files are deleted?
-- Branch `fix/args-and-speed` (unattended, 2026-11-12): `n` above the integer range now errors with "`n` must be at most 2147483647."
+- Branch `fix/args-and-speed` (unattended, 2026-11-12), merged in PR 5 (`e42c6b9`): `n` above the integer range now errors with "`n` must be at most 2147483647." followed by "That is more compliments than anyone has earned. Even you." (`05f242f`).
   Keep that wording, or reword it?
   The rest of the branch changes no output for valid input (200 seeds across every argument combination compared byte for byte).
 - `R CMD check` run from a git worktree gives a second NOTE, a hidden `.git` file, because a worktree's `.git` is a file and ends up in the tarball; a normal checkout does not.
   Add `^\.git$` to `.Rbuildignore`, or leave it?
 - `check_n()` lives in `R/compliment.R` though `farewell()` uses it too.
   Move it to its own utilities file? (Branch review, 2026-11-13.)
+
+## Questions from the 2026-12-09 sweep (for Amelia)
+
+- Should README "How this was built" and the profile's "What agents have done here" also name the November work (package errors with joke lines, `0264cf1` and `05f242f`), the meetup deck, the unattended 2026-11-12 run and the 2026-12-08 history rewrite?
+  The profile asks to keep the two in step, and the disclosure wording is yours.
+- Is the work email in `DESCRIPTION` `Authors@R` the address you want on a public personal package?
+- Add an `R CMD check` GitHub Actions workflow (`usethis::use_github_action("check-standard")`, or the lighter `check-release`) and its README badge?
+  Today CI only builds the pkgdown site, so tests never run on GitHub.
+  It also decides whether pinning base R's `match.arg()` error wording in snapshots matters.
+- Is the deck frozen as of 6 to 10 November, or should it tell the story up to the talk date (PR 5 merged 2026-11-18, PR 6 on 2026-11-27, the 2026-12-08 history rewrite)?
+- What is the date of the Lincoln AI meetup talk?
+  Any "as of" wording in the deck depends on it.
+- Slide 12 points the audience at the `dev-transcripts` branch.
+  You accepted its remaining contents (local paths, email addresses, masked `gh auth status` output) on 2026-12-01 as "not urgent"; is advertising it in a public talk still fine?
+- The items starting "`apply_profanity()` puts the intensifier before the first plain-text match", "The repeated-word check skips words under four letters" and "The four-letter check blocks some words that are not repeats" pull in different directions on the same check.
+  Decide them together?
+- The sweep's code changes (the farewell docs fix, the new tests, and decisions P1 to P3 and P7) sit on `sweep-2026-12-09`, cut from `talk/meetup-deck`.
+  Bring them to `main` with the deck, or cherry-pick them into their own pull request?
+- Recommended by the sweep's reviewers but left to you because they reword the deck or touch a thread you are handling:
+  - `talk/claims.md` row "1 Title" cites `f473799`, which lives only under `refs/pull/3`; add the PR 3 merge `958e780` beside it now, rather than after the Support purge?
+  - Slide 6 "Four pull requests" and slide 8 "36 tests in 4 files": qualify with "to 6 November" and "at the 6 November merge", whichever way the deck question above is answered?
+  - Slide 8 "From 31 October, each bug fix came with a test": the cited time 2026-10-31T04:03Z is 30 October in US Central, and `dff86d9` (30 October) already pairs a fix with a test; say "From late October" and add a corrections row in `claims.md`?
+  - The item starting "Meetup deck: commit `7ffa6fa`": the sweep recommends dropping it (the branch is pushed; a rewrite for a note already gone is out of proportion), but it is your call.
+
+## Deferred and assumed in the 2026-12-09 sweep
+
+From the four stage-1 review reports of the sweep (code, docs, talk, TODO), each item as the reviewer wrote it; line numbers they cited in `TODO.md` are replaced by the item's opening words, since the file has been reflowed.
+
+- Code review, deferred: `R/banks.R` was not read line by line for wording or grammar quality (mass nouns and the like are already in this file); it was checked by grep and by two probes only.
+- Code review, deferred: `R CMD check` and `devtools::check()` were not run (they write a check folder); examples were not run separately.
+- Code review, assumed: `DESCRIPTION`'s `Depends: R (>= 4.1.0)` is intended.
+  It is the right floor for the `\()` lambda syntax.
+  On R 4.1 and 4.2 a numeric `date` would be rejected with the package's "coercible" error, because `as.Date()` needs an `origin` there; the docs promise only a Date or a string, so this is not a defect.
+  Not tested on R below 4.6.1.
+- Code review, assumed: the `*_of_the_day()` defaults `mood = "sincere"` and `profanity = "none"` (single strings rather than the choice vectors) are deliberate.
+  Errors then come from inside `compliment()` or `farewell()` with call `match.arg(mood)`; a probe showed this for `compliment_of_the_day(mood = "nope")`.
+- Code review, observed, not a finding: `match.arg()` accepts partial values (`mood = "g"` gives grumpy); base R behavior and harmless.
+- Docs review, assumed: the `dev-transcripts` link in the README resolves on GitHub; only the local remote-tracking ref was checked (no network).
+  `git ls-remote origin refs/heads/dev-transcripts` would confirm.
+- Docs review, assumed: the package was never submitted to CRAN (from the version number and repository text, not from CRAN).
+- Docs review, inferred, not run: that `R CMD check` NOTEs a stray `.claude` directory in the tarball.
+  (The sweep showed `pkgbuild::build()` put a `.claude` folder in the tarball before `^\.claude$` was added to `.Rbuildignore`; the NOTE itself was not run.)
+- Docs review, not checked: why `.claude/` is ignored by git (no `.gitignore` or `info/exclude` line found by `git check-ignore -v`; probably a `.gitignore` inside `.claude/`, which was not opened).
+- Docs review, not checked: what the README's "12 KB" originally measured, and the "49/49 tests" figure for October.
+- Docs review, not checked: the `_pkgdown.yml` reference list against `NAMESPACE` beyond the four function names in the README.
+- Docs review, not checked: whether the GitHub Pages site and the `gh-pages` branch are current (needs network).
+- Docs review, deferred to the TODO review: every item in this file, including the one starting "`dev-history.md` has em dashes" and the one starting "`R CMD check` run from a git worktree", which it only cross-referenced.
+- Docs review, left in place: the built tarball `_scratch/sweep-2026-12-09/pleasantry_0.0.0.9000.tar.gz` (regenerable; delete at will).
+- Talk review, not checked: every claim in `talk/claims.md` marked "notes only" or "main session" that rests on the transcripts: the model counts (80 and 83 replies), the md line numbers, the quotes, "About a dozen prompts", and the Claude Code timestamps.
+  The review was kept out of `convos/` and the transcripts; the check that would settle each is in the claims table's own "check:" text.
+- Talk review, not checked: whether the Positron model switch happened on workshop day (slide 4's note); claims row 17 gives counts, not the date of the switch.
+- Talk review, not checked: who merged PR 5 and PR 6.
+  `gh pr view 5 --json mergedBy` (network) would settle it; the sweep's deck edits avoid depending on it.
+- Talk review, assumed: the deck's test count means `test_that(` blocks, as claims row 41 says, not expectations; commit messages use other units ("96 expectations", "72 tests").
+- Talk review, assumed: `pleasantry-dev.html` was hand-edited in `95e172f` rather than re-rendered; the diff shows only the two commit-ID strings changed.
+- Talk review, not done: no render, so the slide layout, overflow and the `.smaller` slides were not checked visually.
+  (The sweep's own edits to the HTML were also made by hand, without a render.)
+- Talk review, not done: it ran no test suite; its "42" is a count of `test_that(` blocks.
+- Talk review, minor, not raised as a fix: claims row 60 cites `DESCRIPTION` `URL` for the repository link, but `URL` holds only the site; the repository URL comes from `BugReports` minus `/issues`.
+- Talk review, minor, not raised: slide 11's disclosure omits that PR 3 came from a separate Claude Code cloud session; slide 6's notes say so.
+- TODO review, assumed, not checked: `_scratch/combo-review.md` and `_scratch/build_check.R` (cited at the top of this file and in the item starting "Blunt grumpy group"), and the rewrite scratch files and the Support draft (in the item starting "The 8-digit number"), exist; a listing of `_scratch/` would settle it.
+- TODO review, assumed, not checked: the local reflogs still reach the old commits (sub-item starting "The local reflogs"); checking means reading `.git/` beyond log, show and grep.
+- TODO review, not checked: "about 85 of every 1,000 cheerful calls" (item starting "`dance move`") and "about 1 in 6 mild outputs" (item starting "Profanity:"); a seeded run of 1,000 calls would settle each.
+- TODO review, not checked: that `R CMD check` from a worktree gives the `.git` NOTE (item starting "`R CMD check` run from a git worktree"); taken from the item.
+- TODO review, not checked: it ran no tests; it only loaded the package with `pkgload::load_all()`.
+- TODO review, inference: the PR 3 head commits sit on the pre-rewrite history; their ancestry and identical trees were seen, not their content.
+- TODO review, deferred to the talk review: two edits that touch `talk/`: citing the PR 3 merge `958e780` in `talk/claims.md` (now a question above), and rewording the deck's disclosure line "for a fresh reviewer agent and Amelia to check" to say a fresh reviewer agent checked the claims on 10 November and Amelia confirms them (not done; it is part of the "Meetup deck (`talk/`" item, which stays with you).
+- TODO review, deferred: whether the remote still has a `fix/args-and-speed` branch to delete; its `git ls-remote` asked only for `main` and `talk/meetup-deck`.
