@@ -46,6 +46,7 @@ compliment_banks <- function(mood, shakespearean) {
       groups = list(
         # "Nothing short of" sets up a peak, so it only takes the big words.
         list(
+          group = TRUE,
           templates = "Your {subject} is nothing short of {adjective}.",
           adjectives = c(
             "brilliant",
@@ -95,6 +96,7 @@ compliment_banks <- function(mood, shakespearean) {
         # Plain insults with no praise in them, which would contradict the
         # backhanded templates above.
         list(
+          group = TRUE,
           templates = c(
             "Nobody asked for your {adjective} {subject}, and yet.",
             "Your {subject} is {adjective}, and I have filed a complaint."

@@ -108,8 +108,9 @@ compliment <- function(
           .internal = TRUE
         )
       }
-      # Groups carry no subjects, which is how they differ from a whole bank.
-      adjectives <- if (is.null(group$subjects)) {
+      # Groups are marked `group = TRUE`; their templates take only the
+      # group's own adjectives.
+      adjectives <- if (isTRUE(group$group)) {
         group$adjectives
       } else {
         pick_bank()$adjectives
