@@ -116,7 +116,7 @@ Models: commits from 9 to 13 October name Claude Opus 5; the later conversation 
 The October rename and move came from a Claude Code session whose commits carry a Claude Opus 5 trailer.
 That session could not change repository settings, so it said so and left the rename and GitHub Pages to Amelia.
 From late October most of the work ran in one long Claude Code conversation, resumed in November; the 2 November pull request came from a separate cloud session.
-The last pull request merged on 6 November, after Amelia wrote: "If it's ready to merge do it."
+The fourth pull request merged on 6 November, after Amelia wrote: "If it's ready to merge do it."
 It was, and the agent did.
 :::
 
@@ -142,7 +142,7 @@ A task contract here is a short brief: scope, what not to touch, and how we will
 - pkgdown site rebuilt by GitHub Actions on every push to `main`
 
 ::: {.notes}
-The R CMD check result is the one reported in the last fix commit, 4 November.
+The R CMD check result is the one reported in the fix commit of 4 November (`d1351c9`).
 "Shown able to fail": the agent broke the code in a throwaway copy and confirmed the new test caught it.
 The only GitHub Actions workflow builds the documentation site; there is no CI check workflow.
 :::
@@ -173,7 +173,7 @@ The transcripts move matters because installing from GitHub downloads the defaul
 
 ::: {.notes}
 Each of these is something that happened in this project.
-The transcripts are public on the repository's dev-transcripts branch, so the dead ends are readable next to the result.
+The Positron Assistant transcript is public on the repository's dev-transcripts branch, so the workshop's dead ends are readable next to the result; the Claude Code transcripts are not published.
 :::
 
 ## AI disclosure {.smaller}

@@ -4,6 +4,7 @@ Built 2026-11-10 by Claude Code (Claude Opus 5.5) under task contract v2.1.
 "Builder" in the last column means the builder re-read the source on 2026-11-10; "main session" means the main session's spot check of 2026-11-10; "notes only" means the claim was taken from a research notes file and not re-checked, with the check that would settle it.
 Transcript sources: the Positron Assistant export is `convos/conversation-export.json` and `.md` on the `dev-transcripts` branch (commit `978d8ca`); "md line N" is a line of the Markdown export.
 The Claude Code transcripts are this project's two session files (one conversation, 2026-10-24 to 2026-11-10, UTC timestamps).
+Commit IDs were updated on 2026-12-09 to the history rewritten on 2026-12-08 (`95e172f`); the checks above were made against the old IDs of the same commits.
 Live R output on slides is generated at render time by the installed package and is not listed as a claim.
 
 | Slide | Claim | Source | Checked by |
@@ -57,7 +58,7 @@ Live R output on slides is generated at render time by the installed package and
 | 11 Disclosure | This deck was built by Claude Code (Claude Opus 5.5) | Builder's own harness | builder |
 | 11 Disclosure (notes) | `TODO.md`: the word lists were chosen by an agent and no person has read them | `TODO.md` line 15 at `b4e8cd8` | builder |
 | 12 Links | Install with `pak::pak("amelia-m/pleasantry")`; README shows a compliment every time R starts | `README.Rmd` lines 33 and 106; `4420f58` | builder |
-| 12 Links | Repository and site URLs | `DESCRIPTION` `URL`, `BugReports` | builder (`DESCRIPTION`); links not opened, check: open both in a browser |
+| 12 Links | Repository and site URLs | `DESCRIPTION` `URL`, `BugReports` | builder (`DESCRIPTION`); both links answered 200 with the expected page titles on 2026-11-12 (`464c040`) |
 | Appendix: repeated-word bug | The phrase, the 30 in 200 count, the fix | `d1351c9` message; `R/banks.R` suffix list | builder |
 | Appendix: stem check | Code excerpt | `R/banks.R` lines 604 to 611 at `b4e8cd8` | builder |
 | Appendix: timeline | Dates of PRs and events | Rows above; `958e780` 2026-11-02; `604d3da`, `1f6b5d9`, `85d8b7d` 2026-10-31 | builder (`git log`) |
