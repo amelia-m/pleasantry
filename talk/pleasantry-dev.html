@@ -1378,11 +1378,11 @@ display:block!important;
 </section>
 <section id="the-repeated-word-bug-uncensored" class="slide level2">
 <h2>The repeated-word bug, uncensored</h2>
-<p>In the dramatic mood, a compliment using “magnificent” could end with the suffix “you magnificent bastard”. On the old code the test sentence did it 30 times in 200 runs (commit <code>496768e</code>). The fix leaves out any profanity phrase that shares a word with the sentence.</p>
+<p>In the dramatic mood, a compliment using “magnificent” could end with the suffix “you magnificent bastard”. On the old code the test sentence did it 30 times in 200 runs (commit <code>d1351c9</code>). The fix leaves out any profanity phrase that shares a word with the sentence.</p>
 </section>
 <section id="the-stem-check" class="slide level2">
 <h2>The stem check</h2>
-<p><code>R/banks.R</code> at <code>f2d62c1</code>:</p>
+<p><code>R/banks.R</code> at <code>b4e8cd8</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href aria-label="1"></a>word_stems <span class="ot">&lt;-</span> <span class="cf">function</span>(text) {</span>
 <span id="cb21-2"><a href aria-label="2"></a>  words <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">strsplit</span>(<span class="fu">tolower</span>(<span class="fu">gsub</span>(<span class="st">&quot;</span><span class="sc">\\</span><span class="st">{[^}]*</span><span class="sc">\\</span><span class="st">}&quot;</span>, <span class="st">&quot; &quot;</span>, text)), <span class="st">&quot;[^a-z]+&quot;</span>))</span>
 <span id="cb21-3"><a href aria-label="3"></a>  <span class="fu">unique</span>(<span class="fu">substr</span>(words[<span class="fu">nchar</span>(words) <span class="sc">&gt;=</span> <span class="dv">4</span>], <span class="dv">1</span>, <span class="dv">4</span>))</span>

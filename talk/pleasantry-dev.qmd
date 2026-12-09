@@ -222,12 +222,12 @@ compliment(mood = "dramatic", profanity = "strong")
 ## The repeated-word bug, uncensored
 
 In the dramatic mood, a compliment using "magnificent" could end with the suffix "you magnificent bastard".
-On the old code the test sentence did it 30 times in 200 runs (commit `496768e`).
+On the old code the test sentence did it 30 times in 200 runs (commit `d1351c9`).
 The fix leaves out any profanity phrase that shares a word with the sentence.
 
 ## The stem check
 
-`R/banks.R` at `f2d62c1`:
+`R/banks.R` at `b4e8cd8`:
 
 ```r
 word_stems <- function(text) {
