@@ -134,4 +134,4 @@ The rename to pleasantry, the move to the repository root, the later rounds of d
 The full development conversation with Positron Assistant is kept on the [`dev-transcripts`](https://github.com/amelia-m/pleasantry/tree/dev-transcripts) branch as Markdown, HTML and JSON, so the workflow that produced the package is readable alongside the result -- design dead ends included: the `weirdness` argument went through four designs before the three-tier version, and a late refactor collapsed two redundant arguments into the single five-level `profanity`.
 A much shorter summary is in `dev-history.md`.
 
-It lives on its own branch because it is 15 MB against a 12 KB package, and installing from GitHub fetches a snapshot of the default branch.
+It lives on its own branch because it is 15 MB against a package of about 19 KB, and installing from GitHub fetches a snapshot of the default branch.
