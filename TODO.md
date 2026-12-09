@@ -105,6 +105,9 @@ Its replacement words are suggestions, not checked against the banks.
   - Slide 6 "Four pull requests" and slide 8 "36 tests in 4 files": qualify with "to 6 November" and "at the 6 November merge", whichever way the deck question above is answered?
   - Slide 8 "From 31 October, each bug fix came with a test": the cited time 2026-10-31T04:03Z is 30 October in US Central, and `dff86d9` (30 October) already pairs a fix with a test; say "From late October" and add a corrections row in `claims.md`?
   - The item starting "Meetup deck: commit `7ffa6fa`": the sweep recommends dropping it (the branch is pushed; a rewrite for a note already gone is out of proportion), but it is your call.
+- GitHub's "Automatically delete head branches" setting is off for this repository (`delete_branch_on_merge` false on 2026-12-09), so merged pull request branches stay on GitHub until deleted by hand. Turn it on? It is a repository setting, so only you change it.
+- `_scratch/combo-review-body.md` and `_scratch/combo_patch.py` (2026-10-31) are left over from the October combo review and are not referred to anywhere else. Delete them?
+- An earlier review in the 2026-12-08 session left some reviewer style nits open. Their wording was lost when that session's context was summarized, and the sweep did not recover it. If you remember them, add them here; otherwise drop this line.
 
 ## Deferred and assumed in the 2026-12-09 sweep
 
