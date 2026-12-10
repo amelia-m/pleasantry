@@ -12,6 +12,7 @@ The trailer names the model writing that commit, taken from the harness at the t
 
 The original package was written with Positron Assistant in a posit::conf(2026) workshop.
 The rename, the move to the repository root, the defect fixes and the expanded word lists were done with Claude Code.
+In November Claude Code also gave the functions their own error messages, each with a joke line, and drafted the slides and speaker notes for a meetup talk on how the package was built (`talk/`).
 Keep this line and the README's "How this was built" section in step.
 
 ## Tests
