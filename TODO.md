@@ -4,7 +4,7 @@ For Amelia to decide.
 The 57 findings behind most of these are in `_scratch/combo-review.md` (gitignored, 2026-10-31), with real generated sentences and per-1,000 rates.
 Its replacement words are suggestions, not checked against the banks.
 
-- 8 provisional decisions of 2026-12-09 wait in `TODO.local.md` (on branch `sweep-2026-12-09`; copy in `_scratch/sweep-2026-12-09/`)
+- 5 provisional decisions of 2026-12-09 (P1, P3, P7, P8, P9) wait in `TODO.local.md` (on branch `sweep-2026-12-09`; copy in `_scratch/sweep-2026-12-09/`)
 - Replace "barely legal" in the modern bizarre adjectives?
   It carries a sexual connotation at the clean default and also gives "barely legal and illegal in three states".
   Suggestions: "legally distinct", "legally ambiguous", "technically permitted".
@@ -80,20 +80,25 @@ Its replacement words are suggestions, not checked against the banks.
   The rest of the branch changes no output for valid input (200 seeds across every argument combination compared byte for byte).
 - `R CMD check` run from a git worktree gives a second NOTE, a hidden `.git` file, because a worktree's `.git` is a file and ends up in the tarball; a normal checkout does not.
   Add `^\.git$` to `.Rbuildignore`, or leave it?
-- `check_n()` lives in `R/compliment.R` though `farewell()` uses it too.
+- [x] Settled (Amelia, 2026-12-10: "y" to P2 of the 2026-12-09 sweep): `check_n()` moved, text unchanged, to `R/utils.R` (`ee53eea`).
+  Was: `check_n()` lives in `R/compliment.R` though `farewell()` uses it too.
   Move it to its own utilities file? (Branch review, 2026-11-13.)
+- [x] Settled (Amelia, 2026-12-10: "y" to P4, P5 and P6 of the 2026-12-09 sweep):
+  - P4 (`6f84c45`): the `NEWS.md` bullet on `compliment()` gaining `mood` no longer lists three profanity levels, which contradicted the five in the bullet above it.
+  - P5 (`5aa808a`): `dev-history.md`'s "Final state" heading is now "State at the end of October 2026".
+  - P6 (`9c3aea5`): the README compares the transcripts with "a package of about 19 KB", measured from a 19488-byte source tarball, in place of "12 KB".
 
 ## Questions from the 2026-12-09 sweep (for Amelia)
 
-- Should README "How this was built" and the profile's "What agents have done here" also name the November work (package errors with joke lines, `0264cf1` and `05f242f`), the meetup deck, the unattended 2026-11-12 run and the 2026-12-08 history rewrite?
-  The profile asks to keep the two in step, and the disclosure wording is yours.
-- Is the work email in `DESCRIPTION` `Authors@R` the address you want on a public personal package?
+- [x] Answered (Amelia, 2026-12-10): name the November work and the deck, "probably yes"; the history rewrite, "probably no". Drafted as P9 (`ea81e82`), waiting in `TODO.local.md`.
+  Was: should README "How this was built" and the profile's "What agents have done here" also name the November work (package errors with joke lines, `0264cf1` and `05f242f`), the meetup deck, the unattended 2026-11-12 run and the 2026-12-08 history rewrite?
+- [x] Settled (Amelia, 2026-12-10, asked whether the work email was right: "no"): `DESCRIPTION` now gives the personal address her commits use (`884d253`).
 - Add an `R CMD check` GitHub Actions workflow (`usethis::use_github_action("check-standard")`, or the lighter `check-release`) and its README badge?
   Today CI only builds the pkgdown site, so tests never run on GitHub.
   It also decides whether pinning base R's `match.arg()` error wording in snapshots matters.
-- Is the deck frozen as of 6 to 10 November, or should it tell the story up to the talk date (PR 5 merged 2026-11-18, PR 6 on 2026-11-27, the 2026-12-08 history rewrite)?
-- What is the date of the Lincoln AI meetup talk?
-  Any "as of" wording in the deck depends on it.
+- [x] Answered (Amelia, 2026-12-10): the deck is not frozen, "keep it updated"; the talk has "no specific date".
+  Was: is the deck frozen as of 6 to 10 November, or should it tell the story up to the talk date, and what is the talk's date?
+  Follows from it, not yet done: bring the deck up to date (PR 5 merged 2026-11-18, PR 6 on 2026-11-27; slide 6's "Four pull requests" and slide 8's "36 tests in 4 files" become current counts rather than dated qualifiers).
 - Slide 12 points the audience at the `dev-transcripts` branch.
   You accepted its remaining contents (local paths, email addresses, masked `gh auth status` output) on 2026-12-01 as "not urgent"; is advertising it in a public talk still fine?
 - The items starting "`apply_profanity()` puts the intensifier before the first plain-text match", "The repeated-word check skips words under four letters" and "The four-letter check blocks some words that are not repeats" pull in different directions on the same check.
@@ -105,9 +110,12 @@ Its replacement words are suggestions, not checked against the banks.
   - Slide 6 "Four pull requests" and slide 8 "36 tests in 4 files": qualify with "to 6 November" and "at the 6 November merge", whichever way the deck question above is answered?
   - Slide 8 "From 31 October, each bug fix came with a test": the cited time 2026-10-31T04:03Z is 30 October in US Central, and `dff86d9` (30 October) already pairs a fix with a test; say "From late October" and add a corrections row in `claims.md`?
   - The item starting "Meetup deck: commit `7ffa6fa`": the sweep recommends dropping it (the branch is pushed; a rewrite for a note already gone is out of proportion), but it is your call.
-- GitHub's "Automatically delete head branches" setting is off for this repository (`delete_branch_on_merge` false on 2026-12-09), so merged pull request branches stay on GitHub until deleted by hand. Turn it on? It is a repository setting, so only you change it.
-- `_scratch/combo-review-body.md` and `_scratch/combo_patch.py` (2026-10-31) are left over from the October combo review and are not referred to anywhere else. Delete them?
-- An earlier review in the 2026-12-08 session left some reviewer style nits open. Their wording was lost when that session's context was summarized, and the sweep did not recover it. If you remember them, add them here; otherwise drop this line.
+- [x] Done (Amelia, 2026-12-10: "y"): GitHub's "Automatically delete head branches" is on (`delete_branch_on_merge` true, set with `gh api` and read back).
+- [x] Done (Amelia, 2026-12-10: "anything useful? if not, delete"): `_scratch/combo-review-body.md` (an earlier draft of `combo-review.md`) and `_scratch/combo_patch.py` (a one-off edit already applied to `combo_findings.R`) deleted.
+- Minor points from the 2026-11-13 review of `a172d2c` (recovered from the session transcript on 2026-12-10; its point on a TODO item's sentences was fixed by the sweep's reflow):
+  - `NEWS.md`: the bullets are each one long line holding several sentences; reflowing them to one sentence per line would be its own commit.
+  - `tests/testthat/test-farewell.R`: the title "farewell(): n beyond the integer range gave R's own error and a warning" is 89 characters; cosmetic only.
+  - The two assertions on `3e9` in the `compliment()` and `farewell()` tests each call the function twice; optional: capture the condition once with `expect_error()` and check both lines on it.
 
 ## Deferred and assumed in the 2026-12-09 sweep
 
