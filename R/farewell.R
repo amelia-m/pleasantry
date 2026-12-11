@@ -9,10 +9,12 @@
 #'   warmth), or `"dramatic"` (theatrical, life-or-death stakes).
 #' @param profanity Profanity level: `"none"` (default, no profanity),
 #'   `"tame"` (funny clean words like "fudging" and "oh, fudge-muffins"),
-#'   `"mild"` (e.g. "damn", "heck"), `"strong"` (four-letter words; note
+#'   `"mild"` (e.g. "darn it", "as heck"), `"strong"` (four-letter words; note
 #'   this tier ships explicit language in the package source), or
 #'   `"weird"` (an extra-weird clean set, e.g. "blorping", "you
-#'   magnificent space walrus"). Profanity is added as a trailing clause.
+#'   magnificent space walrus"). Profanity is added as a trailing clause,
+#'   and left out when every option would repeat a word already in the
+#'   sentence.
 #' @param shakespearean If `TRUE`, use pseudo-Shakespearean language and
 #'   structure. Each mood has its own Shakespearean farewells.
 #'

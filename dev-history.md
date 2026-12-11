@@ -113,7 +113,7 @@ merged into a single five-level `profanity` argument — `"none"`
 exact behavior mapping and no loss of expressiveness. Done pre-release
 (0.0.0.9000), when breaking the API is still cheap.
 
-## Final state
+## State at the end of October 2026
 
 - Exported API: `compliment()`, `compliment_of_the_day()`,
   `farewell()`, `farewell_of_the_day()`.

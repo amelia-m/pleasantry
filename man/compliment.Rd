@@ -35,11 +35,12 @@ warmth), or \code{"dramatic"} (epic, life-or-death stakes).}
 
 \item{profanity}{Profanity level: \code{"none"} (default, no profanity),
 \code{"tame"} (funny clean words like "fudging" and "oh, fudge-muffins"),
-\code{"mild"} (e.g. "damn", "heck"), \code{"strong"} (four-letter words; note
+\code{"mild"} (e.g. "damn", "as heck"), \code{"strong"} (four-letter words; note
 this tier ships explicit language in the package source), or
 \code{"weird"} (an extra-weird clean set, e.g. "blorping", "you
 magnificent space walrus"). Profanity is added as an intensifier
-before the adjective or a trailing clause.}
+before the adjective or a trailing clause, and left out when every
+option would repeat a word already in the sentence.}
 
 \item{shakespearean}{If \code{TRUE}, use pseudo-Shakespearean language and
 structure. Each mood has its own Shakespearean bank.}

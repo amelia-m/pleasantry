@@ -24,11 +24,12 @@
 #'   warmth), or `"dramatic"` (epic, life-or-death stakes).
 #' @param profanity Profanity level: `"none"` (default, no profanity),
 #'   `"tame"` (funny clean words like "fudging" and "oh, fudge-muffins"),
-#'   `"mild"` (e.g. "damn", "heck"), `"strong"` (four-letter words; note
+#'   `"mild"` (e.g. "damn", "as heck"), `"strong"` (four-letter words; note
 #'   this tier ships explicit language in the package source), or
 #'   `"weird"` (an extra-weird clean set, e.g. "blorping", "you
 #'   magnificent space walrus"). Profanity is added as an intensifier
-#'   before the adjective or a trailing clause.
+#'   before the adjective or a trailing clause, and left out when every
+#'   option would repeat a word already in the sentence.
 #' @param shakespearean If `TRUE`, use pseudo-Shakespearean language and
 #'   structure. Each mood has its own Shakespearean bank.
 #'
@@ -107,8 +108,9 @@ compliment <- function(
           .internal = TRUE
         )
       }
-      # Groups carry no subjects, which is how they differ from a whole bank.
-      adjectives <- if (is.null(group$subjects)) {
+      # Groups are marked `group = TRUE`; their templates take only the
+      # group's own adjectives.
+      adjectives <- if (isTRUE(group$group)) {
         group$adjectives
       } else {
         pick_bank()$adjectives
@@ -136,47 +138,4 @@ compliment <- function(
   }
 
   vapply(seq_len(n), \(i) build_one(), character(1))
-}
-
-# Shared by compliment() and farewell(). Finiteness comes before any
-# comparison, so NA, NaN and Inf get the package's message rather than R's
-# "missing value where TRUE/FALSE needed"; trunc() rather than as.integer(),
-# which warns and gives NA beyond the integer range. Each error adds one
-# fixed joke as an "i" line; never a random one, which would use the RNG
-# and change the caller's seeded results.
-check_n <- function(
-  n,
-  kind = c("compliment", "farewell"),
-  call = parent.frame()
-) {
-  kind <- match.arg(kind)
-  if (
-    !is.numeric(n) ||
-      length(n) != 1 ||
-      !is.finite(n) ||
-      n < 1 ||
-      n != trunc(n)
-  ) {
-    cli::cli_abort(
-      c(
-        "{.arg n} must be a single positive whole number.",
-        i = switch(
-          kind,
-          compliment = "Half a compliment is just an insult with good timing.",
-          farewell = "Half a goodbye is just lingering."
-        )
-      ),
-      call = call
-    )
-  }
-  if (n > .Machine$integer.max) {
-    cli::cli_abort(
-      c(
-        "{.arg n} must be at most {(.Machine$integer.max)}.",
-        i = "That is more {kind}s than anyone has earned. Even you."
-      ),
-      call = call
-    )
-  }
-  invisible(n)
 }

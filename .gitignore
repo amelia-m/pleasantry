@@ -5,3 +5,4 @@ README.html
 # result to the gh-pages branch, so it is never committed.
 docs/
 _scratch/
+*.local.md
