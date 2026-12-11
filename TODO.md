@@ -6,7 +6,6 @@ Its replacement words are suggestions, not checked against the banks.
 
 - Handoff to agent-config drafted 2026-12-10, not yet pasted: review findings lost to a context summary, `_scratch/handoffs/2026-12-10-agent-config-review-findings.md`.
   Drop this line once Amelia says agent-config has it.
-- 5 provisional decisions of 2026-12-09 (P1, P3, P7, P8, P9) wait in `TODO.local.md` (on branch `sweep-2026-12-09`; copy in `_scratch/sweep-2026-12-09/`)
 - Replace "barely legal" in the modern bizarre adjectives?
   It carries a sexual connotation at the clean default and also gives "barely legal and illegal in three states".
   Suggestions: "legally distinct", "legally ambiguous", "technically permitted".
@@ -38,7 +37,8 @@ Its replacement words are suggestions, not checked against the banks.
 - `apply_profanity()` puts the intensifier before the first plain-text match of the adjective in the finished sentence.
   No current adjective appears inside a template or subject it can pair with (checked by the 2026-11-03 branch review), but a new word could, and the stem check does not catch it for adjectives under four letters (`fey`).
   Insert the intensifier at the `{adjective}` placeholder instead, before the adjective is substituted?
-- `compliment()` treats a template as a group's when its group has no subjects (`is.null(group$subjects)`).
+- [x] Settled (Amelia, 2026-12-10: "y" to confirming P7 of the 2026-12-09 sweep): each group in `R/banks.R` carries `group = TRUE` and `compliment()` tests `isTRUE(group$group)` (`6a8e248`); 24000 seeded calls gave identical output before and after, and the check failed when one marker was removed.
+  Was: `compliment()` treats a template as a group's when its group has no subjects (`is.null(group$subjects)`).
   If a group is ever given subjects, its templates would quietly draw the bank's adjectives instead of the group's.
   Have `pick_group()` say directly that it picked a group? (/code-review, 2026-11-03)
 - The repeated-word check skips words under four letters, so `fey`, `jig`, `hat` or `wit` could repeat elsewhere in a sentence.
@@ -50,10 +50,11 @@ Its replacement words are suggestions, not checked against the banks.
   Accept it, or compare longer stems for some words? (Third review, 2026-11-04.)
 - `aura's aura` repeats a word within one entry, which the check never compares with itself.
   Keep it as a deliberate joke? (Third review, 2026-11-04.)
-- The `profanity` docs say profanity is added as an intensifier or a trailing clause, but `apply_profanity()` now returns the sentence unchanged when every candidate repeats a word.
+- [x] Settled (Amelia, 2026-12-10: "y" to P3 of the 2026-12-09 sweep): the `profanity` docs of `compliment()` and `farewell()` now say it is "left out when every option would repeat a word already in the sentence" (`d745cea`).
+  Was: the `profanity` docs say profanity is added as an intensifier or a trailing clause, but `apply_profanity()` now returns the sentence unchanged when every candidate repeats a word.
   Not shown to happen with a real bank sentence.
   Mention it in the docs? (Third review, 2026-11-04.)
-- [x] Provisionally settled (sweep 2026-12-09, P8): extend the y/w list when such a word is added; the comment above the list in R/banks.R is the reminder.
+- [x] Settled (Amelia, 2026-12-10: "y" to confirming P8 of the 2026-12-09 sweep, `9208b19`): extend the y/w list when such a word is added; the comment above the list in R/banks.R is the reminder.
   Was: `indefinite_article()` gives "an" for "oneself" and "ewe", both wrong; neither is in the banks.
   Extend the y/w list if such words are added? (Third review, 2026-11-04.)
 - Meetup deck (`talk/`, branch `talk/meetup-deck`): confirm the four items under "Needs Amelia" in `talk/claims.md` (the disclosure line's "for a fresh reviewer agent and Amelia to check", "what to build" on slide 7, the reuse slide's wording in your own voice, and the workshop date, which an agent wrote into the README and the transcript timestamps support). (2026-11-10)
@@ -80,7 +81,8 @@ Its replacement words are suggestions, not checked against the banks.
 - Branch `fix/args-and-speed` (unattended, 2026-11-12), merged in PR 5 (`e42c6b9`): `n` above the integer range now errors with "`n` must be at most 2147483647." followed by "That is more compliments than anyone has earned. Even you." (`05f242f`).
   Keep that wording, or reword it?
   The rest of the branch changes no output for valid input (200 seeds across every argument combination compared byte for byte).
-- `R CMD check` run from a git worktree gives a second NOTE, a hidden `.git` file, because a worktree's `.git` is a file and ends up in the tarball; a normal checkout does not.
+- [x] Settled (Amelia, 2026-12-10: "y" to P1 of the 2026-12-09 sweep): `^\.git$` is in `.Rbuildignore` (`e09edf5`); a build of the tree before it, given a worktree-style `.git` file, put `.git` in the tarball.
+  Was: `R CMD check` run from a git worktree gives a second NOTE, a hidden `.git` file, because a worktree's `.git` is a file and ends up in the tarball; a normal checkout does not.
   Add `^\.git$` to `.Rbuildignore`, or leave it?
 - [x] Settled (Amelia, 2026-12-10: "y" to P2 of the 2026-12-09 sweep): `check_n()` moved, text unchanged, to `R/utils.R` (`ee53eea`).
   Was: `check_n()` lives in `R/compliment.R` though `farewell()` uses it too.
@@ -92,7 +94,7 @@ Its replacement words are suggestions, not checked against the banks.
 
 ## Questions from the 2026-12-09 sweep (for Amelia)
 
-- [x] Answered (Amelia, 2026-12-10): name the November work and the deck, "probably yes"; the history rewrite, "probably no". Drafted as P9 (`ea81e82`), waiting in `TODO.local.md`.
+- [x] Answered (Amelia, 2026-12-10): name the November work and the deck, "probably yes"; the history rewrite, "probably no". Drafted as P9 (`ea81e82`): one sentence in `README.Rmd`, `README.md` and the profile on the error messages and the deck; confirmed as it stands (Amelia, 2026-12-10: "y").
   Was: should README "How this was built" and the profile's "What agents have done here" also name the November work (package errors with joke lines, `0264cf1` and `05f242f`), the meetup deck, the unattended 2026-11-12 run and the 2026-12-08 history rewrite?
 - [x] Settled (Amelia, 2026-12-10, asked whether the work email was right: "no"): `DESCRIPTION` now gives the personal address her commits use (`884d253`).
 - Add an `R CMD check` GitHub Actions workflow (`usethis::use_github_action("check-standard")`, or the lighter `check-release`) and its README badge?
