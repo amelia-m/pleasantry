@@ -98,22 +98,23 @@ Its replacement words are suggestions, not checked against the banks.
   Was: should README "How this was built" and the profile's "What agents have done here" also name the November work (package errors with joke lines, `0264cf1` and `05f242f`), the meetup deck, the unattended 2026-11-12 run and the 2026-12-08 history rewrite?
 - [x] Settled (Amelia, 2026-12-10, asked whether the work email was right: "no"): `DESCRIPTION` now gives the personal address her commits use (`884d253`).
 - [x] Done (Amelia, 2026-12-10: "then yes unless you have an arg against?"): r-lib's `check-release` workflow is in `.github/workflows/R-CMD-check.yaml` (added with `usethis::use_github_action()`, usethis 3.2.2), with its badge in `README.Rmd` and `README.md`; usethis's Codecov badge was dropped, since nothing uploads coverage.
-  A local `rcmdcheck` with `--as-cran` on 2026-12-10 gave 0 errors, 0 warnings and 2 NOTEs: the CRAN-incoming note (new submission, and the badge URL answering 404 until the workflow is on GitHub) and the `*.local.md` files, now in `.Rbuildignore`.
+  A local `rcmdcheck` with `--as-cran` on 2026-12-10 gave 0 errors, 0 warnings and 2 NOTEs: the CRAN-incoming note (new submission, and the badge URL answering 404 until the workflow is on GitHub) and the `*.local.md` files; with those added to `.Rbuildignore`, a rebuilt tarball no longer holds them, so 1 NOTE is expected (the check itself was not rerun).
   It runs on R release only, so base R's `match.arg()` wording pinned in snapshots can only break it after a new R release changes that wording.
   Was: add an `R CMD check` GitHub Actions workflow and its README badge?
   Today CI only builds the pkgdown site, so tests never run on GitHub.
 - [x] Answered (Amelia, 2026-12-10): the deck is not frozen, "keep it updated"; the talk has "no specific date".
   Was: is the deck frozen as of 6 to 10 November, or should it tell the story up to the talk date, and what is the talk's date?
-  Follows from it, not yet done: bring the deck up to date (PR 5 merged 2026-11-18, PR 6 on 2026-11-27; slide 6's "Four pull requests" and slide 8's "36 tests in 4 files" become current counts rather than dated qualifiers).
+  Follows from it, not yet done: bring the deck up to date (PR 5 merged 2026-11-18, PR 6 on 2026-11-27; slide 6's "Four pull requests" and slide 8's "36 tests in 4 files" become current counts rather than dated qualifiers; 44 `test_that` blocks in 4 files on 2026-12-10).
+  Slide 9's "15 MB of transcripts in a 12 KB package" is the figure from the time of the move (`0c190cc`, `b806745`); the README now says "about 19 KB" for today's package; keep the slide as history, or update it too?
 - Slide 12 points the audience at the `dev-transcripts` branch.
   You accepted its remaining contents (local paths, email addresses, masked `gh auth status` output) on 2026-12-01 as "not urgent"; is advertising it in a public talk still fine?
 - The items starting "`apply_profanity()` puts the intensifier before the first plain-text match", "The repeated-word check skips words under four letters" and "The four-letter check blocks some words that are not repeats" pull in different directions on the same check.
   Decide them together?
-- The sweep's code changes (the farewell docs fix, the new tests, and decisions P1 to P3 and P7) sit on `sweep-2026-12-09`, cut from `talk/meetup-deck`.
-  Bring them to `main` with the deck, or cherry-pick them into their own pull request?
+- [x] Answered (Amelia, 2026-12-10: "One PR now"): the sweep branch was fast-forwarded into `talk/meetup-deck`, and the deck and the sweep go to `main` in one pull request.
+  Was: bring the sweep's code changes to `main` with the deck, or cherry-pick them into their own pull request?
 - Recommended by the sweep's reviewers but left to you because they reword the deck or touch a thread you are handling:
   - `talk/claims.md` row "1 Title" cites `f473799`, which lives only under `refs/pull/3`; add the PR 3 merge `958e780` beside it now, rather than after the Support purge?
-  - Slide 6 "Four pull requests" and slide 8 "36 tests in 4 files": qualify with "to 6 November" and "at the 6 November merge", whichever way the deck question above is answered?
+  - Slide 6 "Four pull requests" and slide 8 "36 tests in 4 files": since the deck is kept updated (answered above), replace them with current counts rather than qualifying them with "to 6 November" and "at the 6 November merge"?
   - Slide 8 "From 31 October, each bug fix came with a test": the cited time 2026-10-31T04:03Z is 30 October in US Central, and `dff86d9` (30 October) already pairs a fix with a test; say "From late October" and add a corrections row in `claims.md`?
   - The item starting "Meetup deck: commit `7ffa6fa`": the sweep recommends dropping it (the branch is pushed; a rewrite for a note already gone is out of proportion), but it is your call.
 - [x] Done (Amelia, 2026-12-10: "y"): GitHub's "Automatically delete head branches" is on (`delete_branch_on_merge` true, set with `gh api` and read back).
@@ -122,6 +123,20 @@ Its replacement words are suggestions, not checked against the banks.
   - `NEWS.md`: the bullets are each one long line holding several sentences; reflowing them to one sentence per line would be its own commit.
   - `tests/testthat/test-farewell.R`: the title "farewell(): n beyond the integer range gave R's own error and a warning" is 89 characters; cosmetic only.
   - The two assertions on `3e9` in the `compliment()` and `farewell()` tests each call the function twice; optional: capture the condition once with `expect_error()` and check both lines on it.
+
+## Left open by the 2026-12-10 pre-PR review
+
+The naive and requirements reviews of `main...talk/meetup-deck` and a `/code-review` (high); fixed findings are in commits `e30d601`, `ea026df` and `e7bdcc0`.
+
+- The P9 sentence in `README.Rmd`, `README.md` and the profile says Claude Code "gave the functions their own error messages, each with a joke line", but only the `n` and `weirdness` errors got their own messages with a joke line (`0264cf1`, `05f242f`); the `shakespearean` and `date` errors are older and have none, and `mood` and `profanity` use base R's `match.arg()`.
+  Reword all three to "gave the `n` and `weirdness` checks the package's own error messages, each with a joke line"? (Amelia confirmed the sentence as it stood; hers to change.)
+- `talk/claims.md` "Needs Amelia" still says the fresh review is "true once the review happens"; the review was done on 2026-11-10 (`80bc9cc`), so only Amelia's own check is open.
+  Reword it when the deck's disclosure line is settled (the item starting "Meetup deck (`talk/`").
+- "Cite `958e780` beside `f473799`" appears twice, under "The 8-digit number" and under the sweep's recommendations; merge them when either is answered.
+- The CI workflow is usethis's template as is: `branches: [main, master]` names a `master` branch the repository does not have, `--compact-vignettes=gs+qpdf` is for vignettes it does not have, there is no `workflow_dispatch` for manual runs, and it runs on Ubuntu with R release only (no Windows, macOS, devel or oldrel).
+  Keep the template, or trim it and add jobs?
+- `TODO.md` cites gitignored files (`_scratch/combo-review.md`, the Support draft, the handoff note) that a fresh clone lacks, and mixes settled `[x]` lines with open ones that have no `[ ]`; tidy the format, or keep it?
+- Not checked by either review: the workflow's action pins (`actions/checkout@v6`, r-lib `@v2`) against upstream (no network), a render of the deck, and the deck's transcript-based claims.
 
 ## Deferred and assumed in the 2026-12-09 sweep
 
