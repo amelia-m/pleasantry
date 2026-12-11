@@ -626,7 +626,8 @@ stems_overlap <- function(a, b) {
 # hand-written vocabulary. The silent-h guard is live (the Shakespearean
 # sincere "honest" takes "an"); the y/w guard is unreachable with the current
 # banks and is here so that adding, say, "unicorn habit" later does not
-# silently regress.
+# silently regress. Known gaps: "oneself" and "ewe" would get "an"; extend
+# the lists below if such a word is ever added to a bank.
 indefinite_article <- function(word) {
   w <- tolower(word)
   # Spelled with a vowel, pronounced with a consonant: a unicorn, a eulogy,

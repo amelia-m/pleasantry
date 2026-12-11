@@ -24,7 +24,7 @@
 #'   warmth), or `"dramatic"` (epic, life-or-death stakes).
 #' @param profanity Profanity level: `"none"` (default, no profanity),
 #'   `"tame"` (funny clean words like "fudging" and "oh, fudge-muffins"),
-#'   `"mild"` (e.g. "damn", "heck"), `"strong"` (four-letter words; note
+#'   `"mild"` (e.g. "damn", "as heck"), `"strong"` (four-letter words; note
 #'   this tier ships explicit language in the package source), or
 #'   `"weird"` (an extra-weird clean set, e.g. "blorping", "you
 #'   magnificent space walrus"). Profanity is added as an intensifier
