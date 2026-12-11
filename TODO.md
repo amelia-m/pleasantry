@@ -97,9 +97,11 @@ Its replacement words are suggestions, not checked against the banks.
 - [x] Answered (Amelia, 2026-12-10): name the November work and the deck, "probably yes"; the history rewrite, "probably no". Drafted as P9 (`ea81e82`): one sentence in `README.Rmd`, `README.md` and the profile on the error messages and the deck; confirmed as it stands (Amelia, 2026-12-10: "y").
   Was: should README "How this was built" and the profile's "What agents have done here" also name the November work (package errors with joke lines, `0264cf1` and `05f242f`), the meetup deck, the unattended 2026-11-12 run and the 2026-12-08 history rewrite?
 - [x] Settled (Amelia, 2026-12-10, asked whether the work email was right: "no"): `DESCRIPTION` now gives the personal address her commits use (`884d253`).
-- Add an `R CMD check` GitHub Actions workflow (`usethis::use_github_action("check-standard")`, or the lighter `check-release`) and its README badge?
+- [x] Done (Amelia, 2026-12-10: "then yes unless you have an arg against?"): r-lib's `check-release` workflow is in `.github/workflows/R-CMD-check.yaml` (added with `usethis::use_github_action()`, usethis 3.2.2), with its badge in `README.Rmd` and `README.md`; usethis's Codecov badge was dropped, since nothing uploads coverage.
+  A local `rcmdcheck` with `--as-cran` on 2026-12-10 gave 0 errors, 0 warnings and 2 NOTEs: the CRAN-incoming note (new submission, and the badge URL answering 404 until the workflow is on GitHub) and the `*.local.md` files, now in `.Rbuildignore`.
+  It runs on R release only, so base R's `match.arg()` wording pinned in snapshots can only break it after a new R release changes that wording.
+  Was: add an `R CMD check` GitHub Actions workflow and its README badge?
   Today CI only builds the pkgdown site, so tests never run on GitHub.
-  It also decides whether pinning base R's `match.arg()` error wording in snapshots matters.
 - [x] Answered (Amelia, 2026-12-10): the deck is not frozen, "keep it updated"; the talk has "no specific date".
   Was: is the deck frozen as of 6 to 10 November, or should it tell the story up to the talk date, and what is the talk's date?
   Follows from it, not yet done: bring the deck up to date (PR 5 merged 2026-11-18, PR 6 on 2026-11-27; slide 6's "Four pull requests" and slide 8's "36 tests in 4 files" become current counts rather than dated qualifiers).
