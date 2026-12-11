@@ -43,7 +43,7 @@ Live R output on slides is generated at render time by the installed package and
 | 8 Checked | Seeds scoped with `withr` | `d31533b`; `DESCRIPTION` Suggests `withr` | builder (`DESCRIPTION`); commit notes only, check: `git show d31533b --stat` |
 | 8 Checked | R CMD check --as-cran: 0 errors, 0 warnings, 1 note (new submission) | `d1351c9` message (2026-11-04); a reported result, not rerun | builder (commit message) |
 | 8 Checked | Each bug fix came with a test shown able to fail by breaking the code on purpose | Claude Code transcripts 2026-10-31T04:03Z, 2026-11-03T01:58Z | notes only; check: read those entries |
-| 8 Checked | pkgdown site rebuilt on every push to `main`; the only workflow | `.github/workflows/pkgdown.yaml` (`on: push: branches: [main, master]`) | builder |
+| 8 Checked | pkgdown site rebuilt on every push to `main`; the only workflow until December, when an R CMD check workflow was added | `.github/workflows/pkgdown.yaml` (`on: push: branches: [main, master]`); `.github/workflows/R-CMD-check.yaml` (`49035de`, 2026-12-10) | builder |
 | 9 Went wrong | `.Rbuildignore` comments were live regex; removed | `eab53e5` message | builder |
 | 9 Went wrong | "Few people have a energy as creative as yours."; `{a}` picks the article | `039a4fa` message | builder |
 | 9 Went wrong | "remarkably remarkable", "glorious glory"; every word compared on its first four letters | `05a96a9`, `8a90432` messages; `R/banks.R` `word_stems()` | builder |
@@ -52,12 +52,12 @@ Live R output on slides is generated at render time by the installed package and
 | 9 Went wrong | 15 MB of transcripts in a 12 KB package; moved to their own branch | `0c190cc`, `b806745` messages | builder |
 | 9 Went wrong (notes) | Article fix checked over 40,000 strings; review found "a uninspired", "a onerous" | `039a4fa`, `dff86d9` messages | builder |
 | 9 Went wrong (notes) | Repeat appeared 30 times in 200 runs on the old code | `d1351c9` message | builder |
-| 10 Reuse | Each point is something that happened here (options before redesign, console testing, review rounds, outward steps kept by Amelia, transcript kept) | Rows for slides 5, 7 and 9; `README.Rmd` lines 134 to 137 | builder (README) |
-| 11 Disclosure | Positron Assistant (Claude Sonnet 5, then Kimi K3, via Posit AI Pass) wrote the package code at the workshop | Positron transcript JSON; `README.Rmd` line 131 | main session (models); builder (README) |
-| 11 Disclosure | Claude Code (Claude Opus 5, then Claude Opus 5.5) did the rename, move, reviews, fixes, expanded word lists | `README.Rmd` line 132; commit trailers; transcripts | builder (README, trailers) |
+| 10 Reuse | Each point is something that happened here (options before redesign, console testing, review rounds, outward steps kept by Amelia, transcript kept) | Rows for slides 5, 7 and 9; `README.Rmd` lines 134 to 137 at `b4e8cd8` | builder (README) |
+| 11 Disclosure | Positron Assistant (Claude Sonnet 5, then Kimi K3, via Posit AI Pass) wrote the package code at the workshop | Positron transcript JSON; `README.Rmd` line 131 at `b4e8cd8` | main session (models); builder (README) |
+| 11 Disclosure | Claude Code (Claude Opus 5, then Claude Opus 5.5) did the rename, move, reviews, fixes, expanded word lists | `README.Rmd` line 132 at `b4e8cd8`; commit trailers; transcripts | builder (README, trailers) |
 | 11 Disclosure | This deck was built by Claude Code (Claude Opus 5.5) | Builder's own harness | builder |
 | 11 Disclosure (notes) | `TODO.md`: the word lists were chosen by an agent and no person has read them | `TODO.md` line 15 at `b4e8cd8` | builder |
-| 12 Links | Install with `pak::pak("amelia-m/pleasantry")`; README shows a compliment every time R starts | `README.Rmd` lines 33 and 106; `4420f58` | builder |
+| 12 Links | Install with `pak::pak("amelia-m/pleasantry")`; README shows a compliment every time R starts | `README.Rmd` lines 33 and 106 at `b4e8cd8`; `4420f58` | builder |
 | 12 Links | Repository and site URLs | `DESCRIPTION` `URL`, `BugReports` | builder (`DESCRIPTION`); both links answered 200 with the expected page titles on 2026-11-12 (`464c040`) |
 | Appendix: repeated-word bug | The phrase, the 30 in 200 count, the fix | `d1351c9` message; `R/banks.R` suffix list | builder |
 | Appendix: stem check | Code excerpt | `R/banks.R` lines 604 to 611 at `b4e8cd8` | builder |

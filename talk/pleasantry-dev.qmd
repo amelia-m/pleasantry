@@ -144,7 +144,7 @@ A task contract here is a short brief: scope, what not to touch, and how we will
 ::: {.notes}
 The R CMD check result is the one reported in the fix commit of 4 November (`d1351c9`).
 "Shown able to fail": the agent broke the code in a throwaway copy and confirmed the new test caught it.
-The only GitHub Actions workflow builds the documentation site; there is no CI check workflow.
+Until December the only GitHub Actions workflow built the documentation site; an R CMD check workflow was added in December.
 :::
 
 ## What went wrong, and what changed {.smaller}
