@@ -18,3 +18,4 @@
 ^\.claude$
 ^\.playwright-mcp$
 ^\.git$
+^.*\.local\.md$

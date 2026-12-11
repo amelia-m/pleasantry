@@ -5,6 +5,7 @@
 
 <!-- badges: start -->
 
+[![R-CMD-check](https://github.com/amelia-m/pleasantry/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/amelia-m/pleasantry/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 pleasantry is a toy package that generates randomized compliments and farewells, from sincere encouragement to backhanded grumbling to pseudo-Shakespearean absurdity.
